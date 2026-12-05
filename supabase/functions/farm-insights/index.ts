@@ -10,6 +10,7 @@ import {
 
 const MODEL = 'google/gemini-3.8-flash';
 const GATEWAY = 'https://ai.gateway.lovable.dev/v1';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const SYSTEM = `You are AgroTensor AI, a farm business analyst. You receive one farm project's recorded data as JSON and a question.
 Answer using ONLY that data plus sound agronomy/business knowledge. Be concrete: cite numbers, dates, months and totals from the data.
@@ -39,7 +40,7 @@ Deno.serve(async (req) => {
   if (!withinSizeLimit(body, 400 * 1024)) return json({ error: 'This project is too large to analyse at once.' }, 413);
 
   const deviceId = typeof body.deviceId === 'string' ? body.deviceId.trim() : '';
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(deviceId)) {
+  if (!UUID_RE.test(deviceId)) {
     return json({ error: 'Invalid device identity.' }, 400);
   }
 
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
       return json({ items: data ?? [] }, 200);
     }
     const id = typeof body.id === 'string' ? body.id : '';
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    if (!UUID_RE.test(id)) {
       return json({ error: 'Invalid insight reference.' }, 400);
     }
     const { data, error } = await db.from('farm_insight_history')
@@ -68,8 +69,12 @@ Deno.serve(async (req) => {
   const projectId = typeof body.projectId === 'string' ? body.projectId.trim().slice(0, 120) : '';
   const projectTitle = typeof body.projectTitle === 'string' ? body.projectTitle.trim().slice(0, 200) : '';
   const requestId = typeof body.requestId === 'string' ? body.requestId : '';
-  if (!question || !body.project || !projectId || !projectTitle || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId)) {
+  if (!question || !body.project || !projectId || !projectTitle) {
     return json({ error: 'Please choose a project and type a question.' }, 400);
+  }
+  // Farm project IDs are local WatermelonDB strings, not UUIDs. Only the history row ID must be a UUID.
+  if (!UUID_RE.test(requestId)) {
+    return json({ error: 'This analysis request could not be verified. Please try again.' }, 400);
   }
 
   const allowed = await allowRequest(serviceClient(), { key: `insights:${trustedClientIp(req)}`, limit: 30, windowSeconds: 600 });
