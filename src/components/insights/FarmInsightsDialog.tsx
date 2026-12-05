@@ -206,7 +206,6 @@ export function FarmInsightsDialog({ open, onOpenChange, initialProjectId }: {
       if (!streamError && full.trim()) {
         const insight: FarmInsightHistoryItem = {
           id: requestId,
-          device_id: deviceId,
           project_id: project.id,
           project_title: project.title,
           question,
