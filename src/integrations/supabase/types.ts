@@ -372,6 +372,40 @@ export type Database = {
         }
         Relationships: []
       }
+      feed_generation_settings: {
+        Row: {
+          articles_per_run: number
+          generation_started_at: string | null
+          id: boolean
+          paused: boolean
+          topic_prompt: string
+          updated_at: string
+          updated_by: string | null
+          weekly_limit: number
+        }
+        ComputedFields: never
+        Insert: {
+          articles_per_run?: number
+          generation_started_at?: string | null
+          id?: boolean
+          paused?: boolean
+          topic_prompt?: string
+          updated_at?: string
+          updated_by?: string | null
+          weekly_limit?: number
+        }
+        Update: {
+          articles_per_run?: number
+          generation_started_at?: string | null
+          id?: boolean
+          paused?: boolean
+          topic_prompt?: string
+          updated_at?: string
+          updated_by?: string | null
+          weekly_limit?: number
+        }
+        Relationships: []
+      }
       feed_job_tokens: {
         Row: {
           id: number
@@ -573,6 +607,10 @@ export type Database = {
         }
         Returns: string
       }
+      claim_feed_generation: {
+        Args: { p_stale_before: string }
+        Returns: boolean
+      }
       feed_react: {
         Args: { p_device: string; p_post: string; p_value: number }
         Returns: Json
@@ -591,6 +629,21 @@ export type Database = {
       is_any_admin: { Args: { _user_id: string }; Returns: boolean }
       is_device_trusted: { Args: { p_device_id: string }; Returns: boolean }
       revoke_admin_device: { Args: { p_device_id: string }; Returns: undefined }
+      search_feed_posts: {
+        Args: { p_query: string }
+        Returns: {
+          area: string
+          body: string
+          created_at: string
+          dislikes: number
+          id: string
+          image_url: string
+          likes: number
+          links: Json
+          summary: string
+          title: string
+        }[]
+      }
       validate_admin_session: {
         Args: { p_session_id: string }
         Returns: boolean

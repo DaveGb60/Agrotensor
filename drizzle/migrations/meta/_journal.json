@@ -36,6 +36,13 @@
       "when": 1794024315136,
       "tag": "0004_create_farm_insight_history",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796877294533,
+      "tag": "0005_feed_generation_controls_and_search",
+      "breakpoints": true
     }
   ]
 }

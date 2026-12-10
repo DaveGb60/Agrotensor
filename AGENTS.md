@@ -1,2 +1,3 @@
 - Keep lightweight, device-local planning features in a dedicated local-storage key rather than extending the farm-record database, so they remain offline-first without risking farm data migrations.
 - Keep Farm Insights history online and scoped through the existing AgroTensor AI device identity; only the latest insight may be cached locally, with a strict 48-hour expiry.
+- Keep Feed generation settings private and server-managed behind admin-verified functions; expose discovery through a published-only search function so unpublished content stays protected.
