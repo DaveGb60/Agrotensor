@@ -11,9 +11,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
-import { Loader2, Shield, Users, Cloud, Database, Share2, LogOut, UserPlus, Trash2, RefreshCw, Crown, KeyRound, Smartphone } from 'lucide-react';
+import { Loader2, Shield, Users, Cloud, Database, Share2, LogOut, UserPlus, Trash2, RefreshCw, Crown, KeyRound, Smartphone, Newspaper } from 'lucide-react';
 import { getDeviceId } from '@/lib/adminDevice';
 import { DonationsPanel } from '@/components/admin/DonationsPanel';
+import { FeedGenerationPanel } from '@/components/admin/FeedGenerationPanel';
 
 interface Stats {
   counts: { identities: number; backups: number; projects: number; records: number; shares: number };
@@ -228,6 +229,7 @@ export default function Admin() {
           <TabsList className="flex-wrap h-auto">
             <TabsTrigger value="backups">Backups</TabsTrigger>
             <TabsTrigger value="donations">Donations</TabsTrigger>
+            <TabsTrigger value="feed">Feed</TabsTrigger>
             <TabsTrigger value="users">Users</TabsTrigger>
             <TabsTrigger value="shares">Active Shares</TabsTrigger>
             <TabsTrigger value="admins">Admins</TabsTrigger>
@@ -236,6 +238,10 @@ export default function Admin() {
 
           <TabsContent value="donations">
             <DonationsPanel callAdmin={callAdmin} />
+          </TabsContent>
+
+          <TabsContent value="feed">
+            <FeedGenerationPanel callAdmin={callAdmin} />
           </TabsContent>
 
           <TabsContent value="backups">
